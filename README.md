@@ -21,9 +21,9 @@ modules/
 | Capability | Contract | AWS | Azure | GCP |
 |---|---|---|---|---|
 | network | ✅ draft | ✅ validated + 7 mocked tests | 🎯 | 🎯 |
-| kubernetes-cluster | 🎯 | 🎯 | 🎯 | 🎯 |
-| identity-federation (CI to cloud) | 🎯 | 🎯 | 🎯 | 🎯 |
-| secrets | 🎯 | 🎯 | 🎯 | 🎯 |
+| kubernetes-cluster | ✅ draft | ✅ validated + 6 mocked tests | 🎯 | 🎯 |
+| identity-federation (CI to cloud) | ✅ draft | ✅ validated + 5 mocked tests | 🎯 | 🎯 |
+| secrets | ✅ draft | ✅ validated + 5 mocked tests | 🎯 | 🎯 |
 | baseline (account/subscription/project) | 🎯 | 🎯 | 🎯 | 🎯 |
 
 ✅ = exists and passes `terraform fmt`, `validate` and `checkov`. 🎯 = planned. Nothing is claimed as applied to real infrastructure.
@@ -44,6 +44,8 @@ Pin a version tag; never track a branch.
 ```
 terraform fmt -check -recursive
 terraform -chdir=modules/aws/network init -backend=false && terraform -chdir=modules/aws/network validate
-terraform -chdir=modules/aws/network test
+for m in network identity-federation secrets kubernetes-cluster; do
+  terraform -chdir=modules/aws/$m init -backend=false && terraform -chdir=modules/aws/$m test
+done
 checkov -d modules/aws
 ```
