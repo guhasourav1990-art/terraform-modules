@@ -20,7 +20,7 @@ modules/
 
 | Capability | Contract | AWS | Azure | GCP |
 |---|---|---|---|---|
-| network | ✅ draft | ✅ validated | 🎯 | 🎯 |
+| network | ✅ draft | ✅ validated + 7 mocked tests | 🎯 | 🎯 |
 | kubernetes-cluster | 🎯 | 🎯 | 🎯 | 🎯 |
 | identity-federation (CI to cloud) | 🎯 | 🎯 | 🎯 | 🎯 |
 | secrets | 🎯 | 🎯 | 🎯 | 🎯 |
@@ -44,5 +44,6 @@ Pin a version tag; never track a branch.
 ```
 terraform fmt -check -recursive
 terraform -chdir=modules/aws/network init -backend=false && terraform -chdir=modules/aws/network validate
+terraform -chdir=modules/aws/network test
 checkov -d modules/aws
 ```
