@@ -1,8 +1,8 @@
-# terraform-modules
+# Sourabh_tf
 
 A cloud-portable Terraform module library: **one contract per capability, one implementation per cloud.** Teams pull only the cloud and the modules they need.
 
-Companion to [platform-architecture](../platform-architecture) (layer 1, Infrastructure as Code). Original, generalized work; nothing here reproduces any organisation's internal code.
+Companion to [Sourabh_gitops](../Sourabh_gitops) (delivery), [infra-live](../infra-live) (how products use these modules) and [platform-architecture](../platform-architecture) (the why). Original, generalized work; nothing here reproduces any organisation's internal code.
 
 ## Principle
 
@@ -24,16 +24,22 @@ modules/
 | kubernetes-cluster | ✅ draft | ✅ validated + 6 mocked tests | 🎯 | 🎯 |
 | identity-federation (CI to cloud) | ✅ draft | ✅ validated + 5 mocked tests | 🎯 | 🎯 |
 | secrets | ✅ draft | ✅ validated + 5 mocked tests | 🎯 | 🎯 |
+| object-storage | ✅ draft | ✅ validated + 6 mocked tests | 🎯 | 🎯 |
+| container-registry | ✅ draft | ✅ validated + 5 mocked tests | 🎯 | 🎯 |
+| queue | ✅ draft | ✅ validated + 4 mocked tests | 🎯 | 🎯 |
+| database (PostgreSQL) | ✅ draft | ✅ validated + 8 mocked tests | 🎯 | 🎯 |
 | baseline (account/subscription/project) | 🎯 | 🎯 | 🎯 | 🎯 |
 
-✅ = exists and passes `terraform fmt`, `validate` and `checkov`. 🎯 = planned. Nothing is claimed as applied to real infrastructure.
+✅ = exists and passes `terraform fmt`, `validate`, `terraform test` (mocked provider) and `checkov`. 🎯 = planned. Nothing is claimed as applied to real infrastructure.
 
 ## Using a module
 
+Product teams do not copy these modules. They call them from their own infrastructure repo; [infra-live](../infra-live) shows how.
+
 ```hcl
-module "network" {
-  source = "git::https://example.invalid/terraform-modules.git//modules/aws/network?ref=v0.1.0"
-  # inputs follow contracts/network.md
+module "bucket" {
+  source = "git::https://example.invalid/Sourabh_tf.git//modules/aws/object-storage?ref=v0.1.0"
+  # inputs follow contracts/object-storage.md
 }
 ```
 
@@ -43,9 +49,8 @@ Pin a version tag; never track a branch.
 
 ```
 terraform fmt -check -recursive
-terraform -chdir=modules/aws/network init -backend=false && terraform -chdir=modules/aws/network validate
-for m in network identity-federation secrets kubernetes-cluster; do
-  terraform -chdir=modules/aws/$m init -backend=false && terraform -chdir=modules/aws/$m test
+for m in modules/aws/*/; do
+  terraform -chdir="$m" init -backend=false && terraform -chdir="$m" validate && terraform -chdir="$m" test
 done
 checkov -d modules/aws
 ```
