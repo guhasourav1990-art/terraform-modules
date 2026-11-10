@@ -2,7 +2,7 @@ resource "aws_ecr_repository" "this" {
   #checkov:skip=CKV_AWS_136: Provider-managed encryption by default; a customer-managed key is a target.
   for_each = toset(var.repositories)
 
-  name                 = "${var.name}/${var.environment}/${each.key}"
+  name                 = var.include_environment_in_name ? "${var.name}/${var.environment}/${each.key}" : "${var.name}/${each.key}"
   image_tag_mutability = "IMMUTABLE"
   tags                 = var.tags
 

@@ -51,3 +51,30 @@ run "rejects_empty_repository_list" {
 
   expect_failures = [var.repositories]
 }
+
+run "per_environment_registry_uses_the_same_name_everywhere" {
+  command = plan
+
+  variables {
+    name                        = "orders"
+    include_environment_in_name = false
+  }
+
+  assert {
+    condition     = aws_ecr_repository.this["api"].name == "orders/api"
+    error_message = "With include_environment_in_name = false the name must be <name>/<image>."
+  }
+}
+
+run "default_keeps_the_environment_in_the_name" {
+  command = plan
+
+  variables {
+    name = "orders"
+  }
+
+  assert {
+    condition     = aws_ecr_repository.this["api"].name == "orders/dev/api"
+    error_message = "The default must stay backwards compatible."
+  }
+}

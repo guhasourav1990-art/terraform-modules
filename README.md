@@ -25,7 +25,7 @@ modules/
 | identity-federation (CI to cloud) | ✅ draft | ✅ validated + 5 mocked tests | 🎯 | 🎯 |
 | secrets | ✅ draft | ✅ validated + 5 mocked tests | 🎯 | 🎯 |
 | object-storage | ✅ draft | ✅ validated + 6 mocked tests | 🎯 | 🎯 |
-| container-registry | ✅ draft | ✅ validated + 5 mocked tests | 🎯 | 🎯 |
+| container-registry | ✅ draft | ✅ validated + 7 mocked tests | 🎯 | 🎯 |
 | queue | ✅ draft | ✅ validated + 4 mocked tests | 🎯 | 🎯 |
 | database (PostgreSQL) | ✅ draft | ✅ validated + 8 mocked tests | 🎯 | 🎯 |
 | baseline (account/subscription/project) | 🎯 | 🎯 | 🎯 | 🎯 |

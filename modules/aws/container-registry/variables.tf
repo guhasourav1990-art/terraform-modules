@@ -34,3 +34,9 @@ variable "tags" {
   type        = map(string)
   default     = {}
 }
+
+variable "include_environment_in_name" {
+  description = "True (default): repository names are <name>/<environment>/<image>. False: <name>/<image>. Use false when each environment has its own registry, so the same name exists everywhere and promotion can copy by name."
+  type        = bool
+  default     = true
+}
