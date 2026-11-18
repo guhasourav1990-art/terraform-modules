@@ -2,7 +2,7 @@
 
 A cloud-portable Terraform module library: **one contract per capability, one implementation per cloud.** Teams pull only the cloud and the modules they need.
 
-Companion to [gitops-apps](https://github.com/guhasourav1990-art/gitops-apps) (delivery), [infra-live](https://github.com/guhasourav1990-art/infra-live) (platform live stacks) and [platform-architecture](https://github.com/guhasourav1990-art/platform-architecture) (the why). Original, generalized work; nothing here reproduces any organisation's internal code.
+Companion to [gitops-apps](https://github.com/guhasourav1990-art/gitops-apps) (delivery), [infra-live](https://github.com/guhasourav1990-art/infra-live) (platform live stacks). Original, generalized work; nothing here reproduces any organisation's internal code.
 
 ## Principle
 
