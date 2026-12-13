@@ -20,17 +20,17 @@ modules/
 
 | Capability | Contract | AWS | Azure | GCP |
 |---|---|---|---|---|
-| network | ✅ draft | ✅ validated + 7 mocked tests | 🎯 | 🎯 |
-| kubernetes-cluster | ✅ draft | ✅ validated + 6 mocked tests | 🎯 | 🎯 |
-| identity-federation (CI to cloud) | ✅ draft | ✅ validated + 5 mocked tests | 🎯 | 🎯 |
-| secrets | ✅ draft | ✅ validated + 5 mocked tests | 🎯 | 🎯 |
-| object-storage | ✅ draft | ✅ validated + 6 mocked tests | 🎯 | 🎯 |
-| container-registry | ✅ draft | ✅ validated + 7 mocked tests | 🎯 | 🎯 |
-| queue | ✅ draft | ✅ validated + 4 mocked tests | 🎯 | 🎯 |
-| database (PostgreSQL) | ✅ draft | ✅ validated + 8 mocked tests | 🎯 | 🎯 |
+| network | ✅ written | ✅ ran in CI: validate + 7 mocked tests | 🎯 | 🎯 |
+| kubernetes-cluster | ✅ written | ✅ ran in CI: validate + 6 mocked tests | 🎯 | 🎯 |
+| identity-federation (CI to cloud) | ✅ written | ✅ ran in CI: validate + 5 mocked tests | 🎯 | 🎯 |
+| secrets | ✅ written | ✅ ran in CI: validate + 5 mocked tests | 🎯 | 🎯 |
+| object-storage | ✅ written | ✅ ran in CI: validate + 6 mocked tests | 🎯 | 🎯 |
+| container-registry | ✅ written | ✅ ran in CI: validate + 7 mocked tests | 🎯 | 🎯 |
+| queue | ✅ written | ✅ ran in CI: validate + 4 mocked tests | 🎯 | 🎯 |
+| database (PostgreSQL) | ✅ written | ✅ ran in CI: validate + 8 mocked tests | 🎯 | 🎯 |
 | baseline (account/subscription/project) | 🎯 | 🎯 | 🎯 | 🎯 |
 
-✅ = exists and passes `terraform fmt`, `validate`, `terraform test` (mocked provider) and `checkov`. 🎯 = planned. Nothing is claimed as applied to real infrastructure.
+✅ = exists and passes `terraform fmt`, `validate`, `terraform test` (mocked provider) and `checkov`; fmt, validate and tests run on every pull request in the [ci workflow](https://github.com/guhasourav1990-art/terraform-modules/actions/workflows/ci.yml). 🎯 = planned. Nothing is claimed as applied to real infrastructure.
 
 ## Using a module
 
